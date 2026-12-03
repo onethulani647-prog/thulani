@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Backend is Lovable Cloud; roles live in public.user_roles checked via has_role/is_admin/is_staff/is_coordinator helpers. Why: avoids privilege escalation.
+- The first account to sign up becomes super_admin (handle_new_user trigger). Why: bootstraps administration without hardcoded credentials.
+- Sample rows carry is_demo=true and a "DEMO" prefix; purge_demo_data() removes them. Why: brief forbids presenting sample data as real.
+- Financial records (project_transactions) are insert-only and audited. Why: audit-trail requirement.
