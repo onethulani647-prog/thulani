@@ -1,23 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { Dashboard } from '@/components/tulani/dashboard';
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'Executive Command Centre | TULANI ONE'},{name:'description',content:'TULANI ONE connects Doornkop and Thulani Snake Park through community intelligence, economic opportunities and development.'},{property:'og:title',content:'Executive Command Centre | TULANI ONE'},{property:'og:description',content:'One community. One economy. One intelligence network.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Dashboard});
